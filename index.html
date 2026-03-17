@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 2</title>
+</head>
+<body>
+    <h1>Heat Index Checker</h1>
+
+    <button class="btn btn-info" onclick="heatRange()">Enter</button>
+
+     <script>
+     
+     function teamRank(){
+            var range = "1st";
+
+            switch(true){
+                case (range === "≤ 27"):
+                    message = "Comfortable / Cool";
+                    break; 
+                case (range === "≤ 32"):
+                    message = "Warm";
+                    break;
+                case (range === "≤ 37"):
+                    message = "Hot";
+                    break;
+                case (range === "≤ 41"):
+                    message = "Very Hot / Caution";
+                    break;
+                case (range === "≥ 42"):
+                    message = "Extreme Heat / Danger";
+                    break;
+                default: 
+                    message = "Could not determine Heat Index";
+            }
+                alert(message);
+        }
+    </script>
+</body>
+</html>
