@@ -4,38 +4,80 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Q4 Drill 2</title>
+
+    <style>
+
+        body{
+            background-image: url("https://cdn.who.int/media/images/default-source/headquarters/initiatives/initiative-against-extreme-heat-and-health-risks-in-workplaces-and-major-events/dreamstime_xxl_178106592-1920px.tmb-1200v.jpg?sfvrsn=febe005f_1");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        h1{
+          color:aliceblue;
+        font-size: 100px;
+
+        }
+
+        label{
+            color:aliceblue;
+            font-size:50px
+        }
+
+    </style>
 </head>
 <body>
+
     <h1>Heat Index Checker</h1>
 
-    <button class="btn btn-info" onclick="heatRange()">Enter</button>
+<label>Temperature in °C</label>
+<input type="number" id="temp">
 
-     <script>
+<br><br>
+
+<label>Humidity in %</label>
+<input type="number" id="hum">
+
+<br><br>
+    
+<button class="btn btn-info" onclick="heatRange()">Enter</button>
+
+<script>
      
-     function teamRank(){
-            var range = "1st";
+function heatRange(){
 
-            switch(true){
-                case (range === "≤ 27"):
-                    message = "Comfortable / Cool";
-                    break; 
-                case (range === "≤ 32"):
-                    message = "Warm";
-                    break;
-                case (range === "≤ 37"):
-                    message = "Hot";
-                    break;
-                case (range === "≤ 41"):
-                    message = "Very Hot / Caution";
-                    break;
-                case (range === "≥ 42"):
-                    message = "Extreme Heat / Danger";
-                    break;
-                default: 
-                    message = "Could not determine Heat Index";
-            }
-                alert(message);
-        }
-    </script>
+var temp =  Number(document.getElementById("temp").value);
+var hum = Number(document.getElementById("hum").value);
+var heatIndex = temp + (0.33 * hum) - 4;
+var message = "";
+
+    switch(true){
+case (heatIndex <= 27):
+message  = "Comfy / Cool";
+     break;
+
+case (heatIndex <= 32):
+message = "Warm";
+     break;
+
+case (heatIndex <= 37):
+message = "Hot";
+     break;
+
+case (heatIndex <= 41):
+message = "Really hot";
+     break;
+
+case (heatIndex >= 42):
+message = "Danger";
+     break;
+
+default:
+message = "Could not determine Heat Index";
+    }
+
+    alert("Heat Index: " + heatIndex.toFixed(1) + "°C\n" + message);
+}
+</script>
 </body>
 </html>
